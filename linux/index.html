@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VapoChill LS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123a66'/%3E%3Cpath d='M16 5v22M6.500 10.500l19 11M6.500 21.500l19-11' stroke='%23dff0ff' stroke-width='2.500'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#12161d;--card:#1d232d;--line:#343d4c;--text:#e8edf4;--dim:#96a1b2;--blue:#409cff;--amber:#ffb84d;--red:#ff6b6b;--green:#52cc89}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr) 360px}
+header{grid-column:1/-1;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:26px;margin:0}h2{font-size:16px;margin:14px 0 2px}h2:first-child{margin-top:0}
+#msg{color:var(--green)}#msg.bad{color:var(--red)}#state{margin-left:auto;color:var(--dim)}
+.card{background:var(--card);border-radius:8px;padding:10px 12px}
+.row{display:grid;gap:8px}.temps{grid-template-columns:repeat(5,minmax(0,1fr))}.fans{grid-template-columns:repeat(4,minmax(0,1fr))}
+.left{display:grid;gap:12px;align-content:start}
+.card small{color:var(--dim);display:block;white-space:nowrap}
+.card b{font-size:24px;font-weight:600;white-space:nowrap}.fans b{font-size:17px}
+i{display:inline-block;width:8px;height:8px;margin-right:6px}
+svg{display:block;width:100%;height:auto}
+.set{display:grid;grid-template-columns:82px 1fr 82px;gap:10px;align-items:center;height:32px}
+.set output{text-align:right;white-space:nowrap}.set.mod output{color:var(--amber)}.set.mod input{accent-color:var(--amber)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.bar{display:flex;gap:8px;margin-top:12px}
+button,input[type=text]{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 14px;min-height:36px}
+button{font-weight:600;cursor:pointer}button:disabled{color:#69738a;cursor:default}
+#apply:enabled{background:var(--blue);border-color:var(--blue);color:#081424}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}form input{flex:1 1 170px;min-width:0}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.temps{grid-template-columns:repeat(3,minmax(0,1fr))}.fans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<header><h1>VapoChill LS</h1><span id="msg" role="status"></span><span id="state">Loading…</span></header>
+<div class="left">
+<div class="row temps" id="temps"></div>
+<div class="row fans" id="fans"></div>
+<div class="card"><svg id="graph" viewBox="0 0 620 330" role="img" aria-label="Temperatures over the last 10 minutes"></svg></div>
+<form id="lcd"><label for="l1">LCD text</label><input type="text" id="l1" maxlength="20"><input type="text" id="l2" maxlength="20" aria-label="LCD line 2"><button id="send">Send text</button></form>
+<p><small><a style="color:var(--blue)" href="https://www.youtube.com/@BeaversElectricDam" target="_blank" rel="noopener noreferrer"><svg width="40" height="40" aria-hidden="true" style="width:40px;height:40px;display:inline;vertical-align:middle;margin-right:8px" viewBox="0 0 100 100"><defs><radialGradient id="f" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#a87145"/><stop offset=".5" stop-color="#75441f"/><stop offset="1" stop-color="#47200c"/></radialGradient><radialGradient id="m" cx=".6" cy=".3" r=".8"><stop offset="0" stop-color="#c39c7c"/><stop offset="1" stop-color="#7d5438"/></radialGradient><radialGradient id="n" cx=".65" cy=".25" r=".8"><stop offset="0" stop-color="#7a7a7a"/><stop offset=".6" stop-color="#262626"/><stop offset="1" stop-color="#0c0c0c"/></radialGradient></defs><g stroke="#5a2f14" stroke-width="2.5"><path d="M4 34C-1 14 5 9 24 10L30 24 12 40Z" fill="#8a5630"/><path d="M96 34C101 16 97 12 80 11L76 24 90 40Z" fill="#6b3a1b"/></g><path d="M7 28C5 17 9 14 20 15L22 24 12 33Z" fill="#cf9490"/><path d="M93 29C96 19 93 17 84 16L82 24 90 33Z" fill="#cf9490"/><ellipse cx="50" cy="53" rx="46" ry="46" fill="url(#f)"/><path d="M65 22C60 13 54 10 48 10 34 10 26 22 26 39 26 55 34 66 46 68L84 65C92 60 95 52 95 42 95 26 87 14 76 14 71 14 67 17 65 22Z" fill="#fff"/><circle cx="48" cy="37" r="13.5" fill="#2b8cff"/><circle cx="48" cy="37" r="9.8" fill="#000"/><circle cx="48.5" cy="34" r="3.8" fill="#fff"/><circle cx="78" cy="39" r="12" fill="#2b8cff"/><circle cx="78" cy="39" r="8.7" fill="#000"/><circle cx="78.5" cy="36.5" r="3.4" fill="#fff"/><path d="M56 82H73L72 92C70 97 59 97 57 92Z" fill="#fff" stroke="#47200c" stroke-width="1"/><ellipse cx="63" cy="70" rx="25" ry="18" fill="url(#m)"/><path d="M50 80Q63 88 77 80L73 85.500Q63 89 55 85.500Z" fill="#47200c"/><path d="M56 85Q64 88 73 85L72 92C70 97 59 97 57 92Z" fill="#fff"/><path d="M64.500 87V95" stroke="#8c8c8c" stroke-width="1.300"/><ellipse cx="65" cy="63" rx="14" ry="11" fill="url(#n)"/></svg>Inspired by Beaver's Electric Dam on YouTube</a></small></p>
+</div>
+<section class="card" id="sets"></section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), colors=["#409cff","#ffb84d","#52cc89","#d682ff","#ff7896"];
+const RPM=+new URLSearchParams(location.search).get("rpm")===24?24:30;
+const minus=s=>String(s).replace("-","−");
+let cur=null, ed=null, live=false, applying=false, st={}, hist=[];
+
+$("temps").innerHTML=colors.map((c,i)=>`<div class="card"><small><i style="background:${c}"></i>${i?"Temp "+(i+1):"Evaporator"}</small><b>–</b></div>`).join("");
+$("fans").innerHTML=[1,2,3,4].map(n=>`<div class="card"><small>Fan ${n} speed</small><b>–</b></div>`).join("");
+const names=["Fan 1","Fan 2","Fan 3","Fan 4","Heater 1","Heater 2","Heater 3","Heater 4","Startup","Warning","Shutdown","Backlight","Contrast"];
+const isLimit=i=>i>7&&i<11, unit=i=>isLimit(i)?" °C":" %";
+$("sets").innerHTML=names.map((n,i)=>({0:"<h2>Fans</h2>",4:"<h2>Heaters</h2>",8:"<h2>Evaporator limits</h2>",11:"<h2>LCD</h2>"}[i]||"")+
+ `<div class="set"><label for="s${i}">${n}</label><input type="range" id="s${i}" min="${isLimit(i)?-50:0}" max="${isLimit(i)?50:100}" disabled><output for="s${i}">–</output></div>`).join("")+
+ `<div class="bar"><button id="apply" disabled>Apply</button><button id="undo" disabled>Undo</button></div>`;
+const say=(t,bad)=>{$("msg").textContent=t;$("msg").className=bad?"bad":""};
+const changed=()=>cur&&ed.some((v,i)=>v!==cur[i]);
+const canEdit=()=>live&&cur&&!applying;
+
+function show(){
+ names.forEach((_,i)=>{const s=$("s"+i),r=s.parentNode,on=live&&cur;
+  s.disabled=!canEdit(); r.classList.toggle("mod",!!on&&ed[i]!==cur[i]);
+  if(on)s.value=ed[i];
+  r.lastChild.textContent=!on?"–":ed[i]!==cur[i]?minus(cur[i])+" → "+minus(ed[i]):minus(ed[i])+unit(i)});
+ $("apply").disabled=$("undo").disabled=!(canEdit()&&changed());
+ $("apply").textContent=applying?"Sending…":"Apply"; $("send").disabled=!canEdit();
+}
+function temp(t){return t==null?"–":t<-60?"< −60°":(t<-50?"~":"")+minus(t.toFixed(1))+"°"}
+function graph(){
+ const x0=44,x1=610,y0=10,y1=300,Y=t=>y1-(Math.max(-60,Math.min(100,t))+60)/160*(y1-y0),X=i=>x1-(hist.length-1-i)/599*(x1-x0);
+ let s="",any=false;
+ for(let t=-60;t<=100;t+=20)s+=`<path d="M${x0} ${Y(t)}H${x1}" stroke="${t?"#343d4c":"#96a1b2"}"/><text x="${x0-8}" y="${Y(t)+4}" text-anchor="end">${minus(t)}°</text>`;
+ colors.forEach((c,k)=>{let d="",pen=false;hist.forEach((h,i)=>{if(h[k]==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(h[k]).toFixed(1)+(pen?"":"h.1");pen=any=true});
+  s+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`});
+ if(!any)s+=`<text x="327" y="150" text-anchor="middle">No temperature sensors reporting</text>`;
+ $("graph").innerHTML=`<g fill="#96a1b2" font-size="12">${s}<text x="${x0}" y="322">10 minutes ago</text><text x="${x1}" y="322" text-anchor="end">now</text></g>`;
+}
+function take(j){
+ st=j; live=j.state==="ok";
+ const c=live?(j.demo?"var(--amber)":"var(--green)"):j.state==="none"?"var(--dim)":j.state==="wait"?"var(--amber)":"var(--red)";
+ $("state").style.color=c;
+ $("state").textContent=({ok:j.demo?"Demo, simulated controller":"Connected",none:"Controller not connected",wait:"Reading settings…",stale:"Controller stopped reporting",unsupported:"Firmware not supported, nothing will be sent"})[j.state]+(j.firmware&&!j.demo?" · firmware "+j.firmware:"");
+ const t=live?j.temps:[];
+ document.querySelectorAll("#temps b").forEach((e,i)=>e.textContent=temp(t[i]));
+ document.querySelectorAll("#fans b").forEach((e,i)=>e.textContent=live?j.tacho[i]*RPM+" RPM":"–");
+ if(!j.fan){cur=ed=null;applying=false;show();return}
+ const now=[...j.fan,...j.heat,...j.limit,j.light,j.contrast];
+ let keep=changed();
+ if(applying&&j.sync!=="busy"){applying=keep=false;j.sync==="failed"?say("The controller did not keep the change",1):say("Settings confirmed")}
+ cur=now; if(!ed||!keep)ed=[...now];
+ show();
+}
+async function post(lines){
+ const r=await fetch("/api/command",{method:"POST",headers:{"X-Chill":"1"},body:lines.join("\n")}),t=await r.text();
+ if(!r.ok)throw Error((t.match(/ERR (.*)/)||[0,t])[1].trim());
+}
+async function apply(){
+ if(!canEdit()||!changed())return;
+ const lim=[8,9,10].some(i=>ed[i]!==cur[i]),e=st.temps[0];
+ if(lim&&e!=null&&(ed[9]-e<5||ed[10]-e<5)&&!confirm("The warning or shutdown limit is within 5 °C of the evaporator temperature, or below it.\n\nSend it anyway?"))return;
+ const c=[]; for(let i=0;i<8;i++)if(ed[i]!==cur[i])c.push(`${i<4?"FAN":"HEAT"} ${i%4+1} ${ed[i]}`);
+ if(lim)c.push(`LIMIT ${ed[8]} ${ed[9]} ${ed[10]}`);
+ if(ed[11]!==cur[11])c.push("LIGHT "+ed[11]); if(ed[12]!==cur[12])c.push("CONTRAST "+ed[12]);
+ say(""); busy=true;
+ try{await post(c);applying=true}catch(x){say("Not sent: "+x.message,1)}
+ busy=false; show();
+}
+$("sets").addEventListener("input",ev=>{
+ const i=+ev.target.id.slice(1); if(!canEdit())return show();
+ ed[i]=+ev.target.value;
+ if(isLimit(i)){const k=i-8,e=ed.slice(8,11);e[k]=Math.max(-50+k,Math.min(48+k,e[k])); // startup < warning < shutdown
+  for(let j=k+1;j<3;j++)if(e[j]<=e[j-1])e[j]=e[j-1]+1; for(let j=k-1;j>=0;j--)if(e[j]>=e[j+1])e[j]=e[j+1]-1; ed.splice(8,3,...e)}
+ say(""); show();
+});
+$("apply").onclick=apply; $("undo").onclick=()=>{ed=[...cur];say("");show()};
+$("lcd").onsubmit=async ev=>{ev.preventDefault();if(!canEdit())return;
+ const t=[$("l1").value,$("l2").value];
+ if(t.some(s=>/[^ -~]/.test(s)))return say("The LCD text can only use plain English characters",1);
+ try{await post(t.map((s,i)=>`TEXT ${i+1} ${s}`));say("Text sent")}catch(x){say("Not sent: "+x.message,1)}};
+let busy=false,last=0;
+async function poll(){
+ try{ if(!busy){const j=await(await fetch("/api/status")).json(); if(!busy)take(j);}
+  if(Date.now()-last>2000){last=Date.now();hist=await(await fetch("/api/history")).json();graph()}
+ }catch(x){live=false;$("state").textContent="Service not answering";$("state").style.color="var(--red)";show()}
+ setTimeout(poll,500);
+}
+poll();
+</script>
+</html>

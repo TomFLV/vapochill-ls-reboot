@@ -1,0 +1,18 @@
+services:
+  chill:
+    build: .
+    restart: unless-stopped
+    ports:
+      # This machine only.  There is no login: opening it to the network lets
+      # anyone there control the cooler.
+      - "127.0.0.1:8267:8267"
+    volumes:
+      - /dev/bus/usb:/dev/bus/usb      # stays right when the controller is replugged
+    device_cgroup_rules:
+      - "c 189:* rmw"                  # USB devices, nothing else
+    # environment:
+    #   CHILL_DEMO: "1"                # simulated controller
+    #   CHILL_HOSTS: "cooler.lan"      # names, besides localhost, to answer to
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

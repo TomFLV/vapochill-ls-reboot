@@ -1,0 +1,62 @@
+VapoChill LS Reboot 0.2.2 beta, Windows
+=====================================
+
+BENCH TESTING ONLY. Do not use this beta to run a cooler.
+Test with the bare ChillControl board: no compressor, no relay/PSU board and
+no heaters connected. Close asetek's own software first.
+
+Tried so far on one controller only, with firmware 3.21. On firmware 4.00 or
+newer the program sends nothing.
+
+Know before you start
+- The program is not signed, so Windows may warn about it.
+- At power-up the board may switch its own outputs on. Ours once came up with
+  fans at 75 % and heaters 1 and 2 at 25 %. Keep the heaters unplugged.
+- Connect 12 V first, then USB. If the board starts without 12 V it refuses
+  every fan and heater change, and the program says so. To recover, unplug
+  both and connect them again in that order.
+- Outputs are rated 12 V, 2 A each. Use an ordinary fan.
+- Fan RPM may read up to 25 % too high; the exact scale is not known yet.
+- If the controller stops answering, disconnect USB and all power for five
+  minutes, then plug it in again.
+
+Start
+Unzip everything to a folder and start ChillControl.exe. Press "Debug log" at
+the bottom right and leave it recording during the test. When you are done,
+press "Stop log", then "Report". A GitHub issue opens with the log already
+copied: press Ctrl+V in it to attach the file. Issues are public.
+
+Checklist (write down pass, fail or skipped)
+ 1. The top right shows "Connected" and a firmware number.       ________
+ 2. With no sensors, all five temperatures say "Not plugged in"
+    for ten minutes and never show a number.                     ________
+ 3. Set the LCD backlight to 80 % and press Apply. It says
+    "Settings confirmed". Set it back.                           ________
+ 4. With 12 V on the board and a fan on Fan 3 or Fan 4: move its
+    slider to 100, 50 and 0 %. The speed follows at once.        ________
+    Fan's rated RPM: ______   RPM shown at 100 %: ______
+    Press Test curve and drag the yellow line left and right.
+    The fan speed follows the curve.                             ________
+    Press Copy to all fans. All four fans show the same.         ________
+    Press Reset. Fans go to 75 % and the curves turn off.        ________
+    Press XOC, then XOC again. Your old settings come back.
+    (Bench only: XOC disables the cooler's protection.)          ________
+ 5. A 10k thermistor or 10k resistor on Temp 2 reads close to
+    room temperature (thermistor) or 25 C (resistor).            ________
+    With a thermistor, let the fan's curve follow Temp 2 and warm
+    the sensor in your hand: the fan speeds up. Is the curve
+    editor easy to use? What would you change?                   ________
+ 6. With a display: LCD text appears on both lines.              ________
+ 7. Unplug USB, wait 10 seconds, plug it in. It reconnects.      ________
+ 8. Close the program and start it again. Note any setting that
+    changed.                                                     ________
+
+Report
+Send the checklist and the ChillControl-log file in an issue:
+https://github.com/TomFLV/vapochill-ls-reboot/issues
+If something went wrong, write down about what time it happened. The log holds
+what you clicked, messages, readings, your Windows version, the data exchanged
+with the controller and any LCD text you send. Nothing is sent by itself.
+
+Use at your own risk. MIT license, see LICENSE.txt.
+Not affiliated with asetek.

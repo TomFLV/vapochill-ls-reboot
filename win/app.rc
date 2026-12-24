@@ -1,0 +1,17 @@
+#include <windows.h>
+1 ICON "app.ico"
+2 ICON "beaver.ico"
+1 RT_MANIFEST "app.manifest"
+1 VERSIONINFO
+FILEVERSION 0,2,2,0
+PRODUCTVERSION 0,2,2,0
+BEGIN
+  BLOCK "StringFileInfo" BEGIN BLOCK "040904B0" BEGIN
+    VALUE "FileDescription", "VapoChill LS Reboot"
+    VALUE "ProductName", "VapoChill LS Reboot"
+    VALUE "FileVersion", "0.2.2 beta"
+    VALUE "ProductVersion", "0.2.2 beta"
+    VALUE "LegalCopyright", "MIT License"
+  END END
+  BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x409, 1200 END
+END
